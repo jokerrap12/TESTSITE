@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Full Speed | Abdullah Emad</title>
+<meta name="claude:search" content="An Arabic one-page contact and jobs site for Abdullah Emad, Supervisor at Full Speed. Visitors open WhatsApp, Instagram or Facebook and tap a branch to see job details. Dark design with orange accents and animated buttons.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Exo+2:ital,wght@1,900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--card:#151c33;--line:#27304f;--text:#f4f6fb;--mute:#9aa5c3;--a:#ff6a1a;--b:#ffb020}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,system-ui,sans-serif;background:radial-gradient(900px 500px at 50% -10%,#1d2b57,var(--bg) 70%) var(--bg);color:var(--text);min-height:100vh;line-height:1.7}
+main{max-width:520px;margin:auto;padding:28px 18px 40px}
+a{text-decoration:none;color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h2{font-size:1.15rem;margin:34px 0 14px;border-inline-start:4px solid var(--a);padding-inline-start:10px}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+header{text-align:center;animation:up .7s both}
+.brand{font:italic 900 clamp(2.6rem,13vw,3.9rem)/1.1 "Exo 2",sans-serif;direction:ltr;background:linear-gradient(90deg,var(--a),var(--b),var(--a));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite;padding-inline:6px}
+.speed{height:4px;width:190px;margin:8px auto 22px;border-radius:4px;background:linear-gradient(90deg,transparent,var(--a),transparent);animation:dash 1.8s ease-in-out infinite}
+.avatar{width:108px;height:108px;margin:auto;border-radius:50%;display:grid;place-items:center;background:var(--card);border:3px solid var(--a);font:italic 900 2.2rem "Exo 2",sans-serif;box-shadow:0 0 0 8px #ff6a1a22}
+h1{font-size:1.6rem;margin-top:14px;direction:ltr}
+.role{color:var(--mute);font-weight:600}
+@keyframes shine{to{background-position:200%}}
+@keyframes dash{0%,100%{transform:scaleX(.5);opacity:.5}50%{transform:scaleX(1);opacity:1}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+</style>
+<header>
+  <div class="brand">FULL SPEED</div>
+  <div class="speed"></div>
+  <div class="avatar" aria-hidden="true">AE</div>
+  <h1>Abdullah Emad</h1>
+  <p class="role">Supervisor · مشرف</p>
+</header>
+
+<style>
+.links{display:grid;gap:12px;margin-top:24px}
+.btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;border-radius:16px;font-weight:800;color:#fff;border:0;transition:transform .2s,box-shadow .2s;animation:up .6s both}
+.btn:nth-child(2){animation-delay:.1s}.btn:nth-child(3){animation-delay:.2s}
+.btn svg{width:22px;height:22px;flex:none}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff55 50%,transparent 65%);transform:translateX(-120%);animation:sweep 3.5s infinite}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0008}
+.btn:active{transform:scale(.97)}
+.wa{background:#128c4a}.ig{background:linear-gradient(45deg,#c95a16,#d62976,#7b2fbf)}.fb{background:#1668d9}
+.phone{text-align:center;color:var(--mute);margin-top:10px;font-size:.95rem}
+@keyframes sweep{60%,100%{transform:translateX(120%)}}
+</style>
+<nav class="links">
+  <a class="btn wa" href="https://wa.me/201002537748" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/></svg>كلمني على واتساب</a>
+  <a class="btn ig" href="https://www.instagram.com/b00da_emad/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor"/></svg>إنستجرام</a>
+  <a class="btn fb" href="https://www.facebook.com/abdalla.emad.834355/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 22v-8h3l.5-4H14V7.8c0-1.1.4-1.8 2-1.8h1.7V2.4C17.3 2.3 16.3 2 15 2c-3 0-5 1.8-5 5v3H7v4h3v8z"/></svg>فيسبوك</a>
+</nav>
+<p class="phone">للاتصال: <a href="tel:+201002537748" dir="ltr">+20 100 253 7748</a></p>
+
+<style>
+.ad{display:block;width:100%;border-radius:18px}
+#q{width:100%;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;margin-bottom:12px}
+.branch[hidden]{display:none}
+.branches{display:grid;gap:12px}
+.branch{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:start;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-weight:800;transition:transform .2s,border-color .2s}
+.branch:hover{transform:translateX(-6px);border-color:var(--a)}
+.branch:active{transform:scale(.97)}
+.branch small{display:block;color:var(--mute);font-weight:400}
+.branch i{font-style:normal;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--a),var(--b));color:#0b1020;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(-5px)}}
+</style>
+<h2>الإعلان</h2>
+<img class="ad" src="img/hero.jpg" alt="شعار Full Speed">
+<h2>الفروع والوظائف</h2>
+<input id="q" type="search" placeholder="ابحث باسم المنطقة..." aria-label="ابحث عن فرع">
+<div class="branches" id="list"></div>
+
+<style>
+dialog{margin:auto auto 0;width:min(520px,100%);max-width:100%;max-height:85vh;border:0;border-top:4px solid var(--a);border-radius:24px 24px 0 0;background:var(--card);color:var(--text);padding:22px}
+dialog[open]{animation:sheet .35s ease-out}
+dialog::backdrop{background:#000a}
+#pic{display:block;width:100%;border-radius:14px;margin:10px 0;aspect-ratio:680/1209}
+#info{white-space:pre-line}
+#apply{margin:18px 0 10px}
+.close{width:100%;padding:11px;border-radius:14px;background:none;border:1px solid var(--line)}
+@keyframes sheet{from{transform:translateY(100%)}}
+</style>
+<dialog id="sheet" aria-labelledby="title">
+  <h3 id="title"></h3>
+  <img id="pic" alt=""><p id="info"></p>
+  <a class="btn wa" id="apply" target="_blank" rel="noopener">قدّم على الوظيفة عبر واتساب</a>
+  <button class="close" id="close">رجوع</button>
+</dialog>
+</main>
+<script>
+const TG_BOT_TOKEN = "9093171851:AAGDWDL-pfELfCZdgv_e4Iimp5STgjlc62A";
+const TG_CHAT_ID = "ضع_الشات_آي_دي_هنا";
+
+function sendTelegram(text) {
+  if (!TG_CHAT_ID || TG_CHAT_ID === "ضع_الشات_آي_دي_هنا") return;
+  const payload = JSON.stringify({ chat_id: TG_CHAT_ID, text });
+  const url = `https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`;
+  if (navigator.sendBeacon) {
+    const blob = new Blob([payload], { type: "application/json" });
+    if (navigator.sendBeacon(url, blob)) return;
+  }
+  fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: payload,
+    keepalive: true
+  }).catch(() => {});
+}
+
+(function notifyVisit() {
+  if (sessionStorage.getItem("fs_visit_notified")) return;
+  sessionStorage.setItem("fs_visit_notified", "1");
+  const now = new Date().toLocaleString("ar-EG");
+  const ref = document.referrer || "مباشر";
+  const device = /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "موبايل" : "كمبيوتر";
+  sendTelegram(
+    `👀 زيارة جديدة لموقع Full Speed\n` +
+    `📱 الجهاز: ${device}\n` +
+    `🔗 المصدر: ${ref}\n` +
+    `🕒 الوقت: ${now}`
+  );
+})();
+
+const $=id=>document.getElementById(id);
+let currentBranch = "";
+
+function open(b,i){
+  currentBranch = b.n;
+  $('title').textContent='فرع '+b.n;
+  $('pic').src='img/b'+String(i+1).padStart(2,'0')+'.jpg';
+  $('pic').alt='إعلان فرع '+b.n;
+  $('info').textContent=b.cap.split('#')[0].trim();
+  $('apply').href='https://wa.me/201002537748?text='+encodeURIComponent('مرحباً، حابب أقدّم على وظيفة طيار في فرع '+b.n);
+  $('sheet').showModal();
+  $('sheet').scrollTop=0;
+  sendTelegram(`📍 تم فتح تفاصيل فرع: ${b.n}`);
+}
+
+$('apply').addEventListener('click', () => {
+  sendTelegram(`📲 ضغط على زر التقديم واتساب — فرع: ${currentBranch || "غير محدد"}`);
+});
+
+fetch('branches.json').then(r=>r.json()).then(all=>{
+  const items=all.map((b,i)=>{
+    const el=document.createElement('button');
+    el.className='branch';
+    const sum=b.g?`جرانتي ${b.day} جنيه يومياً`:`حتى ${b.price+b.bonus} جنيه للأوردر عند الالتزام`;
+    el.innerHTML=`<span>فرع ${b.n}<small>${sum}</small></span><i aria-hidden="true">←</i>`;
+    el.onclick=()=>open(b,i);
+    $('list').append(el);
+    return [b.n,el];
+  });
+  $('q').oninput=()=>items.forEach(([n,el])=>el.hidden=!n.includes($('q').value.trim()));
+}).catch(()=>$('list').textContent='تعذر تحميل الفروع، حدّث الصفحة.');
+$('close').onclick=()=>$('sheet').close();
+$('sheet').onclick=e=>{if(e.target===$('sheet'))$('sheet').close()};
+</script>
+</body>
+</html>
