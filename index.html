@@ -48,6 +48,7 @@ h1{font-size:1.6rem;margin-top:14px;direction:ltr}
 .btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0008}
 .btn:active{transform:scale(.97)}
 .wa{background:#128c4a}.ig{background:linear-gradient(45deg,#c95a16,#d62976,#7b2fbf)}.fb{background:#1668d9}
+.submit-btn{background:linear-gradient(135deg,var(--a),var(--b));color:#0b1020}
 .phone{text-align:center;color:var(--mute);margin-top:10px;font-size:.95rem}
 @keyframes sweep{60%,100%{transform:translateX(120%)}}
 </style>
@@ -82,13 +83,29 @@ dialog[open]{animation:sheet .35s ease-out}
 dialog::backdrop{background:#000a}
 #pic{display:block;width:100%;border-radius:14px;margin:10px 0;aspect-ratio:680/1209}
 #info{white-space:pre-line}
-#apply{margin:18px 0 10px}
+.lead-box{margin-top:18px;padding:14px;border-radius:16px;background:rgba(11,16,32,.65);border:1px solid var(--line);display:grid;gap:10px}
+.lead-box label{font-size:.9rem;font-weight:800;color:var(--b)}
+.lead-box input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+.lead-box input:focus{border-color:var(--a);outline:none}
+#leadMsg{font-size:.85rem;color:var(--mute);min-height:1.2em}
+.or-sep{text-align:center;color:var(--mute);font-size:.85rem;margin:12px 0 6px}
+#apply{margin:0 0 10px}
 .close{width:100%;padding:11px;border-radius:14px;background:none;border:1px solid var(--line)}
 @keyframes sheet{from{transform:translateY(100%)}}
 </style>
 <dialog id="sheet" aria-labelledby="title">
   <h3 id="title"></h3>
   <img id="pic" alt=""><p id="info"></p>
+
+  <form id="leadForm" class="lead-box">
+    <label for="leadName">سجّل بياناتك للتواصل معك سريعاً</label>
+    <input id="leadName" type="text" required placeholder="الاسم">
+    <input id="leadPhone" type="tel" required placeholder="رقم الموبايل / واتساب (مثال: 010xxxxxxxx)" dir="ltr">
+    <button type="submit" class="btn submit-btn">سجّل رقمي وافتح واتساب</button>
+    <small id="leadMsg"></small>
+  </form>
+
+  <div class="or-sep">أو</div>
   <a class="btn wa" id="apply" target="_blank" rel="noopener">قدّم على الوظيفة عبر واتساب</a>
   <button class="close" id="close">رجوع</button>
 </dialog>
@@ -102,6 +119,13 @@ function getDevice() {
   return /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "موبايل" : "كمبيوتر";
 }
 
+function normalizeEgPhone(phone) {
+  const digits = phone.replace(/\D/g, "");
+  if (digits.startsWith("20")) return digits;
+  if (digits.startsWith("0")) return "2" + digits;
+  return "20" + digits;
+}
+
 function sendTelegram(text) {
   if (!TG_BOT_TOKEN || !TG_CHAT_ID) return;
   fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, {
@@ -112,7 +136,7 @@ function sendTelegram(text) {
   }).catch(() => {});
 }
 
-function logToSheet(event, branch = "-") {
+function logToSheet(event, branch = "-", extra = {}) {
   if (!SHEET_URL) return;
   fetch(SHEET_URL, {
     method: "POST",
@@ -122,7 +146,8 @@ function logToSheet(event, branch = "-") {
       event,
       branch,
       device: getDevice(),
-      ref: document.referrer || "مباشر"
+      ref: document.referrer || "مباشر",
+      ...extra
     }),
     keepalive: true
   }).catch(() => {});
@@ -153,11 +178,37 @@ function openBranch(b,i){
   $('pic').alt='إعلان فرع '+b.n;
   $('info').textContent=b.cap.split('#')[0].trim();
   $('apply').href='https://wa.me/201002537748?text='+encodeURIComponent('مرحباً، حابب أقدّم على وظيفة طيار في فرع '+b.n);
+  $('leadMsg').textContent='';
   $('sheet').showModal();
   $('sheet').scrollTop=0;
   sendTelegram(`📍 تم فتح تفاصيل فرع: ${b.n}`);
   logToSheet("branch", b.n);
 }
+
+$('leadForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = $('leadName').value.trim();
+  const rawPhone = $('leadPhone').value.trim();
+  if (!name || !rawPhone) return;
+
+  const waPhone = normalizeEgPhone(rawPhone);
+  const branch = currentBranch || "غير محدد";
+
+  sendTelegram(
+    `📝 تقديم جديد — Full Speed\n` +
+    `📍 الفرع: ${branch}\n` +
+    `👤 الاسم: ${name}\n` +
+    `📞 الرقم: ${rawPhone}\n` +
+    `💬 واتساب: https://wa.me/${waPhone}`
+  );
+
+  logToSheet("lead", branch, { name, phone: rawPhone });
+
+  $('leadMsg').textContent = "تم تسجيل بياناتك، جاري فتح واتساب...";
+  const msg = encodeURIComponent(`مرحباً أستاذ عبدالله، أنا ${name} ورقمي ${rawPhone} وحابب أقدّم على فرع ${branch}`);
+  window.open(`https://wa.me/201002537748?text=${msg}`, "_blank", "noopener");
+  $('leadForm').reset();
+});
 
 $('apply').addEventListener('click', () => {
   const branch = currentBranch || "غير محدد";
