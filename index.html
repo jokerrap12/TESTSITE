@@ -96,6 +96,11 @@ dialog::backdrop{background:#000a}
 <script>
 const TG_BOT_TOKEN = "9093171851:AAGDWDL-pfELfCZdgv_e4Iimp5STgjlc62A";
 const TG_CHAT_ID = "1557685494";
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbxwNlXAgQ-AxJB1Bd4z7-C1drSE-aCZZ49BLsp0uho_atdEedgh212Zr1SwpqhRGarS/exec";
+
+function getDevice() {
+  return /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "موبايل" : "كمبيوتر";
+}
 
 function sendTelegram(text) {
   if (!TG_BOT_TOKEN || !TG_CHAT_ID) return;
@@ -107,18 +112,35 @@ function sendTelegram(text) {
   }).catch(() => {});
 }
 
+function logToSheet(event, branch = "-") {
+  if (!SHEET_URL) return;
+  fetch(SHEET_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({
+      event,
+      branch,
+      device: getDevice(),
+      ref: document.referrer || "مباشر"
+    }),
+    keepalive: true
+  }).catch(() => {});
+}
+
 (function notifyVisit() {
   if (sessionStorage.getItem("fs_visit_notified")) return;
   sessionStorage.setItem("fs_visit_notified", "1");
   const now = new Date().toLocaleString("ar-EG");
   const ref = document.referrer || "مباشر";
-  const device = /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "موبايل" : "كمبيوتر";
+  const device = getDevice();
   sendTelegram(
     `👀 زيارة جديدة لموقع Full Speed\n` +
     `📱 الجهاز: ${device}\n` +
     `🔗 المصدر: ${ref}\n` +
     `🕒 الوقت: ${now}`
   );
+  logToSheet("visit");
 })();
 
 const $=id=>document.getElementById(id);
@@ -134,10 +156,13 @@ function openBranch(b,i){
   $('sheet').showModal();
   $('sheet').scrollTop=0;
   sendTelegram(`📍 تم فتح تفاصيل فرع: ${b.n}`);
+  logToSheet("branch", b.n);
 }
 
 $('apply').addEventListener('click', () => {
-  sendTelegram(`📲 ضغط على زر التقديم واتساب — فرع: ${currentBranch || "غير محدد"}`);
+  const branch = currentBranch || "غير محدد";
+  sendTelegram(`📲 ضغط على زر التقديم واتساب — فرع: ${branch}`);
+  logToSheet("whatsapp", branch);
 });
 
 fetch('branches.json').then(r=>r.json()).then(all=>{
