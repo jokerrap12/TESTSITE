@@ -98,17 +98,11 @@ const TG_BOT_TOKEN = "9093171851:AAGDWDL-pfELfCZdgv_e4Iimp5STgjlc62A";
 const TG_CHAT_ID = "1557685494";
 
 function sendTelegram(text) {
-  if (!TG_CHAT_ID || TG_CHAT_ID === "ضع_الشات_آي_دي_هنا") return;
-  const payload = JSON.stringify({ chat_id: TG_CHAT_ID, text });
-  const url = `https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`;
-  if (navigator.sendBeacon) {
-    const blob = new Blob([payload], { type: "application/json" });
-    if (navigator.sendBeacon(url, blob)) return;
-  }
-  fetch(url, {
+  if (!TG_BOT_TOKEN || !TG_CHAT_ID) return;
+  fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: payload,
+    body: JSON.stringify({ chat_id: TG_CHAT_ID, text }),
     keepalive: true
   }).catch(() => {});
 }
@@ -130,7 +124,7 @@ function sendTelegram(text) {
 const $=id=>document.getElementById(id);
 let currentBranch = "";
 
-function open(b,i){
+function openBranch(b,i){
   currentBranch = b.n;
   $('title').textContent='فرع '+b.n;
   $('pic').src='img/b'+String(i+1).padStart(2,'0')+'.jpg';
@@ -152,7 +146,7 @@ fetch('branches.json').then(r=>r.json()).then(all=>{
     el.className='branch';
     const sum=b.g?`جرانتي ${b.day} جنيه يومياً`:`حتى ${b.price+b.bonus} جنيه للأوردر عند الالتزام`;
     el.innerHTML=`<span>فرع ${b.n}<small>${sum}</small></span><i aria-hidden="true">←</i>`;
-    el.onclick=()=>open(b,i);
+    el.onclick=()=>openBranch(b,i);
     $('list').append(el);
     return [b.n,el];
   });
